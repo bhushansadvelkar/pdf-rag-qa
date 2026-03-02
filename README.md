@@ -113,6 +113,42 @@ OPENAI_API_KEY=
 OLLAMA_MODEL=llama3.1:8b
 ```
 
+## How to run
+
+1. **Setup** (one-time)
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -e .
+   cp .env.example .env
+   ```
+   Edit `.env`: set `PG_HOST`, `PG_USER`, `PG_PASSWORD`, etc. (or use Neon/Postgres connection details). For local LLM, set `LLM_PROVIDER=ollama` and install Ollama + pull a model.
+
+2. **Load env and check DB**
+   ```bash
+   set -a; source .env; set +a
+   pdf-rag db-init
+   ```
+   You should see "Database connection OK" and current chunk count.
+
+3. **Ingest a PDF**
+   ```bash
+   pdf-rag ingest /path/to/your.pdf
+   ```
+
+4. **Ask a question**
+   ```bash
+   pdf-rag ask "your question here?"
+   ```
+
+5. **Optional: run as API**
+   ```bash
+   uvicorn pdf_rag_qa.api:app --reload
+   ```
+   Then use `http://127.0.0.1:8000` (e.g. `POST /ingest`, `POST /ask`).
+
+If `pdf-rag` is not found, use: `python -m pdf_rag_qa.cli ingest ...` and `python -m pdf_rag_qa.cli ask "..."`.
+
 ## CLI Usage
 
 Ingest a PDF:
