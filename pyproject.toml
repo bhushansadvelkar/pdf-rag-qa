@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-rag-qa"
+version = "0.1.0"
+description = "Document-aware AI assistant for PDF question answering."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "fastapi>=0.115.0",
+  "openai>=1.46.0",
+  "psycopg[binary]>=3.2.1",
+  "pydantic>=2.8.2",
+  "pypdf>=4.3.1",
+  "python-dotenv>=1.0.1",
+  "sentence-transformers>=3.1.0",
+  "tiktoken>=0.7.0",
+  "uvicorn>=0.30.6",
+]
+
+[project.scripts]
+pdf-rag = "pdf_rag_qa.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
